@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f8f5eb">
+    <meta http-equiv="Content-Security-Policy" content="connect-src 'self' ws://localhost:* ws://127.0.0.1:*; img-src 'self' data:; object-src 'none'; base-uri 'none'">
+    <title>解压实验室 · 手势互动</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          <strong>解压实验室</strong>
+        </div>
+        <button id="sound" class="quiet sound" type="button" aria-pressed="true">
+          <span aria-hidden="true">♫</span><span id="sound-label">音效开</span>
+        </button>
+      </header>
+
+      <section class="intro">
+        <h1>手势互动</h1>
+        <p>把手伸进镜头，在一分钟里划开水果、捏破泡泡。</p>
+      </section>
+      <p class="file-notice" id="file-notice" hidden>请在 VS Code 中用 Live Server 打开本页，以加载本地游戏和相机模块。</p>
+
+      <div class="layout">
+        <section id="stage" class="stage" data-screen="home" aria-label="水果与泡泡游戏区">
+          <canvas id="scene" class="scene" aria-hidden="true"></canvas>
+          <div id="camera-preview" class="camera-preview" hidden>
+            <div class="camera-frame">
+              <video id="camera" playsinline muted aria-label="镜像摄像头预览"></video>
+              <canvas id="camera-overlay" aria-hidden="true"></canvas>
+            </div>
+          </div>
+
+          <div id="home-screen" class="home-screen">
+            <div class="home-header">
+              <h2>挥一挥，<br>捏一下。</h2>
+              <p>食指快划切水果，拇指和食指捏合戳泡泡。</p>
+            </div>
+            <div class="home-actions">
+              <button id="enable-camera" class="primary" type="button">开启摄像头 <span aria-hidden="true">↗</span></button>
+              <button id="mouse-mode" class="secondary" type="button">鼠标测试 <span aria-hidden="true">→</span></button>
+            </div>
+          </div>
+
+          <div id="calibration-screen" class="calibration-screen" hidden>
+            <div class="stage-title">
+              <button id="from-calibration" class="quiet" type="button">← 返回</button>
+              <h2>摄像头校准</h2>
+              <button class="quiet fullscreen-toggle" type="button" data-fullscreen-toggle>进入全屏</button>
+            </div>
+            <div class="calibration-body">
+              <div id="preview-placeholder" class="preview-placeholder" aria-hidden="true">
+                <span></span>
+              </div>
+            </div>
+            <div class="calibration-footer">
+              <div class="calibration-status" data-state="loading">
+                <span class="status-dot" aria-hidden="true"></span>
+                <span id="calibration-status" role="status">正在开启摄像头…</span>
+              </div>
+              <p id="calibration-hint">请在浏览器弹窗中允许访问摄像头。</p>
+              <div class="calibration-actions">
+                <button id="start-practice" class="primary" type="button" disabled>开始一局 <span aria-hidden="true">→</span></button>
+                <button id="retry-camera" class="primary" type="button" hidden>重试摄像头</button>
+                <button id="calibration-mouse" class="secondary" type="button">用鼠标测试</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="play-screen" class="play-screen" hidden>
+            <div class="play-top">
+              <button id="from-play" class="quiet" type="button">← 返回</button>
+              <div class="hud" aria-label="对局状态">
+                <div class="hud-item"><span>剩余</span><time id="round-time" datetime="PT1M">1:00</time></div>
+                <div class="hud-item"><span>得分</span><span id="round-score">0</span></div>
+              </div>
+              <button class="quiet fullscreen-toggle" type="button" data-fullscreen-toggle>进入全屏</button>
+            </div>
+            <div id="hit-indicator" class="hit-indicator" aria-hidden="true"></div>
+            <div class="play-bottom">
+              <p id="play-hint" role="status"></p>
+            </div>
+          </div>
+
+          <section id="results-screen" class="results-screen" aria-labelledby="results-title" hidden>
+            <button class="quiet fullscreen-toggle result-fullscreen" type="button" data-fullscreen-toggle>进入全屏</button>
+            <div class="result-card">
+              <h2 id="results-title" tabindex="-1">时间到</h2>
+              <p class="final-score"><span id="final-score">0</span><span>分</span></p>
+              <dl class="result-stats">
+                <div><dt>切中水果</dt><dd id="final-fruit">0</dd></div>
+                <div><dt>戳破泡泡</dt><dd id="final-bubble">0</dd></div>
+                <div><dt>最高连击</dt><dd id="final-combo">0</dd></div>
+              </dl>
+              <div class="result-actions">
+                <button id="replay" class="primary" type="button">再玩一局 <span aria-hidden="true">→</span></button>
+                <button id="from-results" class="secondary" type="button">返回首页</button>
+              </div>
+            </div>
+          </section>
+        </section>
+
+        <aside class="sidebar" aria-label="玩法与状态">
+          <section id="instruction-card" class="card">
+            <h2 id="card-title">怎么玩</h2>
+            <ol class="instructions">
+              <li><span class="step" aria-hidden="true">1</span><div><strong id="step-one-title">挥手切水果</strong><p id="step-one-text">用食指快速划过水果。慢移时可以瞄准。</p></div></li>
+              <li><span class="step" aria-hidden="true">2</span><div><strong id="step-two-title">捏合戳泡泡</strong><p id="step-two-text">瞄到泡泡时边缘会亮起，这时捏合拇指和食指。</p></div></li>
+            </ol>
+          </section>
+          <section id="counter-card" class="card counter-card" aria-label="本局记录" hidden>
+            <div class="counter-heading"><h2>本局记录</h2><span id="mode-label" class="mode-label">鼠标测试</span></div>
+            <dl class="live-stats">
+              <div><dt>切中水果</dt><dd id="hit-count">0</dd></div>
+              <div><dt>戳破泡泡</dt><dd id="pop-count">0</dd></div>
+              <div><dt>最高连击</dt><dd id="best-combo">0</dd></div>
+            </dl>
+          </section>
+          <section class="card camera-note">
+            <span class="note-mark" aria-hidden="true">✦</span>
+            <p><strong>摄像头画面只在本机处理</strong><span>镜头里的一只或两只手，都会显示在游戏区。</span></p>
+          </section>
+        </aside>
+      </div>
+    </main>
+    <script>if (location.protocol === "file:") document.getElementById("file-notice").hidden = false;</script>
+    <script type="module" src="./src/app.js"></script>
+  </body>
+</html>
