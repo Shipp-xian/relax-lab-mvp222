@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="700" viewBox="0 0 1200 700">
+<path d="M 184.8 0 A 184.8 109.2 0 0 1 -184.8 0 A 184.8 109.2 0 0 1 184.8 0" transform="translate(636 448) rotate(-9.167325)" fill="none" stroke="#729b7a" stroke-opacity="0.14902" stroke-width="1" stroke-linecap="butt"/>
+<path d="M 254.8 0 A 254.8 162.4 0 0 1 -254.8 0 A 254.8 162.4 0 0 1 254.8 0" transform="translate(636 448) rotate(-9.167325)" fill="none" stroke="#ffffff" stroke-opacity="0.596078" stroke-width="1" stroke-linecap="butt"/>
+<path d="M 324.8 0 A 324.8 215.6 0 0 1 -324.8 0 A 324.8 215.6 0 0 1 324.8 0" transform="translate(636 448) rotate(-9.167325)" fill="none" stroke="#729b7a" stroke-opacity="0.14902" stroke-width="1" stroke-linecap="butt"/>
+<path d="M 144 136 Q 144.72 139.44 148 140 Q 144.64 140.56 144 144 Q 143.28 140.64 140 140 Q 143.28 139.44 144 136" fill="#7cac8a" fill-opacity="0.4"/>
+<path d="M 396 585 Q 396.54 587.58 399 588 Q 396.48 588.42 396 591 Q 395.46 588.48 393 588 Q 395.46 587.58 396 585" fill="#7cac8a" fill-opacity="0.4"/>
+<path d="M 564 381 Q 564.72 384.44 568 385 Q 564.64 385.56 564 389 Q 563.28 385.64 560 385 Q 563.28 384.44 564 381" fill="#7cac8a" fill-opacity="0.4"/>
+<path d="M 612 143 Q 612.72 146.44 616 147 Q 612.64 147.56 612 151 Q 611.28 147.64 608 147 Q 611.28 146.44 612 143" fill="#7cac8a" fill-opacity="0.4"/>
+<path d="M 840 81 Q 840.54 83.58 843 84 Q 840.48 84.42 840 87 Q 839.46 84.48 837 84 Q 839.46 83.58 840 81" fill="#7cac8a" fill-opacity="0.4"/>
+<path d="M 1116 233 Q 1116.9 237.3 1121 238 Q 1116.8 238.7 1116 243 Q 1115.1 238.8 1111 238 Q 1115.1 237.3 1116 233" fill="#7cac8a" fill-opacity="0.4"/>
+<path d="M 1044 541 Q 1044.9 545.3 1049 546 Q 1044.8 546.7 1044 551 Q 1043.1 546.8 1039 546 Q 1043.1 545.3 1044 541" fill="#7cac8a" fill-opacity="0.4"/>
+<path d="M 816 634 Q 816.54 636.58 819 637 Q 816.48 637.42 816 640 Q 815.46 637.48 813 637 Q 815.46 636.58 816 634" fill="#7cac8a" fill-opacity="0.4"/>
+</svg>

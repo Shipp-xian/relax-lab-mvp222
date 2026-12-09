@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+<defs>
+<linearGradient id="gradient-1" gradientUnits="userSpaceOnUse" x1="-0.58" y1="-0.79" x2="0.69" y2="0.94"><stop offset="0" stop-color="#fbc2b6"/><stop offset="1" stop-color="#e47b8a"/></linearGradient>
+</defs>
+<path d="M 0.922075 0.79697 A 0.81 0.26 -8.021409 0 1 -0.682075 1.02303 A 0.81 0.26 -8.021409 0 1 0.922075 0.79697" transform="translate(128 128) rotate(0) scale(94 94)" fill="#486d55" fill-opacity="0.109804"/>
+<path d="M 0 -0.62 C 0.84 -1.21 1.14 -0.35 0.83 0.37 C 0.64 0.92 0.25 1.05 0 0.86 C -0.56 1.14 -0.91 0.59 -0.94 0.01 C -1.03 -0.64 -0.48 -0.94 0 -0.62 Z" transform="translate(128 128) rotate(0) scale(94 94)" fill="url(#gradient-1)"/>
+<path d="M -0.389624 -0.214237 A 0.12 0.27 33.231552 0 1 -0.590376 -0.345763 A 0.12 0.27 33.231552 0 1 -0.389624 -0.214237" transform="translate(128 128) rotate(0) scale(94 94)" fill="#fff8de" fill-opacity="0.568627"/>
+<path d="M -0.61 0.02 A 0.05 0.05 0 0 1 -0.71 0.02 A 0.05 0.05 0 0 1 -0.61 0.02" transform="translate(128 128) rotate(0) scale(94 94)" fill="#fff9e0" fill-opacity="0.643137"/>
+<path d="M 0.505 0.37 A 0.035 0.035 0 0 1 0.435 0.37 A 0.035 0.035 0 0 1 0.505 0.37" transform="translate(128 128) rotate(0) scale(94 94)" fill="#fff9e0" fill-opacity="0.439216"/>
+<path d="M 0.574 0.22 A 0.024 0.024 0 0 1 0.526 0.22 A 0.024 0.024 0 0 1 0.574 0.22" transform="translate(128 128) rotate(0) scale(94 94)" fill="#fff9e0" fill-opacity="0.439216"/>
+<path d="M 0.402 0.27 A 0.022 0.022 0 0 1 0.358 0.27 A 0.022 0.022 0 0 1 0.402 0.27" transform="translate(128 128) rotate(0) scale(94 94)" fill="#fff9e0" fill-opacity="0.439216"/>
+<path d="M 0.03 -0.63 Q 0.05 -0.88 0.14 -0.98" transform="translate(128 128) rotate(0) scale(94 94)" fill="none" stroke="#806854" stroke-width="0.075" stroke-linecap="round"/>
+<path d="M 0.05 -0.82 Q 0.26 -1.27 0.74 -1.16 Q 0.54 -0.77 0.05 -0.82" transform="translate(128 128) rotate(0) scale(94 94)" fill="#507f61"/>
+<path d="M 0.16 -0.86 Q 0.39 -0.98 0.58 -1.07" transform="translate(128 128) rotate(0) scale(94 94)" fill="none" stroke="#edf0ce" stroke-opacity="0.529412" stroke-width="0.025" stroke-linecap="round"/>
+</svg>

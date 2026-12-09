@@ -39,9 +39,28 @@
 
 捏合距离按镜头画面的二维坐标计算，水平和竖直位移都换算为画面宽度单位。
 
-## Cloudflare Pages
+## Cloudflare Pages 部署
 
-本地验收通过后，使用 Cloudflare Pages 的 Git 集成连接私有 GitHub 仓库。确保 `index.html`、`src` 和 `vendor` 位于发布目录。项目为静态网页，框架预设选 **None**，发布目录指向项目根目录。部署后使用 HTTPS 地址验收摄像头与鼠标入口。
+本包解压后，`index.html`、`styles.css`、`src/` 和 `vendor/` 位于同一级。请保留完整目录。
+
+- **Git 集成项目**。当前 GitHub 仓库的 `index.html` 位于根目录。把本包解压后的内容放在仓库根目录，同级提交 `src/` 和 `vendor/` 到 `main`。Pages 的 **Framework preset** 选 **None**，**Build command** 和 **Root directory** 留空，**Build output directory** 填 `.`。
+- **直接上传项目**。在原 Pages 项目中创建一次新的生产部署，上传整个 ZIP。若上传工具使用文件夹，则选中解压后直接包含 `index.html` 的那一层。
+- 部署成功后，从项目的 **Production** 区域打开当前生产链接，先点 **鼠标测试**，再用配有摄像头的浏览器验收 **开启摄像头**。以部署列表显示的最新地址为准。
+- 如果只显示首页且按钮无响应，检查该部署的 `/src/app.js` 是否返回 JavaScript，以及 `/vendor/mediapipe/` 下的模型和 WASM 是否上传完整。
+
+## Figma 矢量素材
+
+将 `design-assets/svg/` 中需要的 SVG 文件拖入 Figma 画布。水果、泡泡和特效由游戏原有的绘制路径转换为矢量路径和渐变，可缩放，可编辑。
+
+| 目录 | 内容 |
+| --- | --- |
+| `svg/fruit/` | 桃子、柑橘、李子、苹果、梨 |
+| `svg/bubble/` | 薄荷绿、淡蓝、淡粉泡泡 |
+| `svg/field/` | 首页与对局的透明装饰图层 |
+| `svg/effects/` | 切水果与戳泡泡各一张示例序列图，每张从左到右六帧，每帧 256 × 256 |
+| `wav/` | 切中水果和戳破泡泡的原版音效 |
+
+浏览器运行时仍使用 Canvas 和 Web Audio。SVG 和 WAV 是设计交付素材。
 
 ## 第三方资源
 
